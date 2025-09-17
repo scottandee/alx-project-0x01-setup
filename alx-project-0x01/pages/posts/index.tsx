@@ -1,6 +1,10 @@
 import PostCard from "@/components/common/PostCard";
 import Header from "@/components/layout/Header";
-import { PostProps, PostsPageProps } from "@/interfaces";
+import { PostProps } from "@/interfaces";
+
+export interface PostsPageProps {
+  posts: PostProps[];
+}
 
 const Posts: React.FC<PostsPageProps> = ({ posts }) => {
   console.log(posts)
@@ -26,7 +30,7 @@ const Posts: React.FC<PostsPageProps> = ({ posts }) => {
 
 
 export async function getStaticProps() {
-  const response = await fetch("https://dummyjson.com/posts")
+  const response = await fetch("https://jsonplaceholder.typicode.com/posts")
   const posts = await response.json()
 
   return {
